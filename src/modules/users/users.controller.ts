@@ -11,6 +11,7 @@ import { UsersService } from 'src/modules/users/users.service';
 import { CreateUserDto } from 'src/modules/users/dto/create-user.dto';
 import { UpdateUserDto } from 'src/modules/users/dto/update-user.dto';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Public } from 'src/modules/auth/decorator/public.decorator';
 
 @ApiTags('Users')
 @ApiBearerAuth('JWT')

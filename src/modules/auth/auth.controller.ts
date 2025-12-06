@@ -13,6 +13,8 @@ export class AuthController {
   @Public()
   @Post('login')
   async login(@Body() loginDto: LoginDto) {
+    console.log(JSON.stringify(loginDto));
+
     return this.authService.login(loginDto);
   }
 }
