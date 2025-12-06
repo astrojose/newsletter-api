@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   IsEmail,
   IsNotEmpty,
+  IsNumber,
   IsOptional,
   IsString,
   MaxLength,
@@ -10,7 +11,7 @@ import {
 export class CreateUserDto {
   @ApiProperty({
     description: 'Full name of the user.',
-    example: 'Tachera Sasi',
+    example: 'Joseph Makwaya',
     maxLength: 100,
   })
   @IsNotEmpty()
@@ -30,7 +31,7 @@ export class CreateUserDto {
 
   @ApiProperty({
     description: 'Email address of the user.',
-    example: 'tachera@ekilie.com',
+    example: 'josephmakwaya05@gmail.com',
     maxLength: 100,
   })
   @IsNotEmpty()
@@ -40,7 +41,7 @@ export class CreateUserDto {
 
   @ApiProperty({
     description: 'Password for the user account. Will be hashed before saving.',
-    example: 'tachisgreat!',
+    example: 'password',
     maxLength: 255,
   })
   @IsNotEmpty()
@@ -50,10 +51,9 @@ export class CreateUserDto {
 
   @ApiProperty({
     description: 'ID of the role assigned to the user.',
-    example: 'd3e54abc-91e1-4e2b-812a-91a863e2f344',
+    example: 1,
     required: false,
   })
-  @IsOptional()
-  @IsString()
-  roleId?: string;
+  @IsNumber()
+  roleId: number;
 }

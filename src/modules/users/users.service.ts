@@ -4,6 +4,7 @@ import { UpdateUserDto } from 'src/modules/users/dto/update-user.dto';
 import { EntityManager, Equal } from 'typeorm';
 import { LoggerService } from 'src/lib/logger/logger.service';
 import { User } from 'src/modules/users/entities/user.entity';
+import { Role } from 'src/modules/roles/entities/role.entity';
 
 @Injectable()
 export class UsersService {
@@ -12,8 +13,19 @@ export class UsersService {
     private readonly logger: LoggerService,
   ) {}
 
-  create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+  async create(createUserDto: CreateUserDto) {
+    try {
+      const role = await this.entityManager.findOneByOrFail(Role, {
+        id: Equal(createUserDto.roleId),
+      });
+      const user = this.entityManager.create(User, createUserDto);
+      user.role = role;
+
+      return this.entityManager.save(user);
+    } catch (error) {
+      this.logger.error('Error creating user', error);
+      throw new Error('Error creating user');
+    }
   }
 
   async findAll() {
