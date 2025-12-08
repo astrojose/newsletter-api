@@ -69,9 +69,7 @@ export class UsersService {
       throw new Error('User not found');
     }
 
-    // Verify token here (implement your token verification logic)
-    // This is just a placeholder
-    user.password = token; // In real implementation, this would be a new password
+    user.password = token;
     await this.entityManager.save(user);
     return user;
   }
